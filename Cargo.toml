@@ -1,0 +1,26 @@
+# Standalone workspace root so cargo never tries to attach this crate to a
+# parent workspace it might find higher up the filesystem.
+[workspace]
+
+[package]
+name = "portfolio-tracker-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal stock portfolio tracker (ratatui)"
+
+# Install as a short `folio` command (the package/folder name is longer).
+[[bin]]
+name = "folio"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30"                              # default features re-export crossterm (use ratatui::crossterm)
+color-eyre = "0.6"                            # error/panic handling, as in the ratatui examples
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] } # blocking HTTP, rustls TLS by default; json adds .into_json()
+dirs = "5"                                    # config_dir() for the holdings file
+dotenvy = "0.15"                              # load FINNHUB_API_KEY from a .env file
+
+[profile.release]
+strip = true
